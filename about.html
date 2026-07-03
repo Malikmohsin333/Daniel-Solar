@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Daniel Solar</title>
+<meta name="description" content="Why Daniel Solar exists, how the licensed-engineer network works, and the standards behind every stamped plan set.">
+<link rel="canonical" href="https://danielssolar.com/about.html">
+
+<!-- Favicons -->
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0B1B2B">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Daniel Solar">
+<meta property="og:title" content="About — Daniel Solar">
+<meta property="og:description" content="Why Daniel Solar exists, how the licensed-engineer network works, and the standards behind every stamped plan set.">
+<meta property="og:image" content="https://danielssolar.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://danielssolar.com/about.html">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About — Daniel Solar">
+<meta name="twitter:description" content="Why Daniel Solar exists, how the licensed-engineer network works, and the standards behind every stamped plan set.">
+<meta name="twitter:image" content="https://danielssolar.com/assets/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .value-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--line); margin-top:40px;}
+  .value-item{background:var(--white); padding:32px;}
+  .value-item h4{font-size:16px; margin-bottom:10px;}
+  .value-item p{font-size:14.5px; color:var(--ink-70); line-height:1.7;}
+  .team-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:28px; margin-top:40px;}
+  .team-card{text-align:left;}
+  .team-photo{
+    aspect-ratio:1; background:var(--paper-alt);
+    display:flex; align-items:center; justify-content:center;
+    border:1px solid var(--line);
+    margin-bottom:14px;
+  }
+  .team-photo svg{width:44%;}
+  .team-card h4{font-size:15px;}
+  .team-card .role{font-family:var(--font-mono); font-size:11.5px; color:var(--blue); margin-top:4px; text-transform:uppercase; letter-spacing:0.04em;}
+  .team-card .lic{font-size:12.5px; color:var(--ink-45); margin-top:6px;}
+  @media (max-width:860px){.value-grid{grid-template-columns:1fr;} .team-grid{grid-template-columns:repeat(2,1fr);}}
+
+  /* Services dropdown (matches services.html) */
+  .main-nav ul li.has-dropdown{
+    position: relative;
+  }
+  .main-nav ul li.has-dropdown > a{
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .main-nav ul li.has-dropdown > a::after{
+    content:"";
+    width:6px;
+    height:6px;
+    border-right:1.5px solid currentColor;
+    border-bottom:1.5px solid currentColor;
+    transform: rotate(45deg);
+    margin-top:-3px;
+    transition: transform .18s ease;
+  }
+  .main-nav ul li.has-dropdown:hover > a::after,
+  .main-nav ul li.has-dropdown.open > a::after{
+    transform: rotate(225deg);
+    margin-top:3px;
+  }
+  .services-dropdown{
+    position:absolute;
+    top:100%;
+    left:0;
+    min-width:260px;
+    background:#0B1B2B;
+    border:1px solid rgba(242,169,59,0.25);
+    border-radius:6px;
+    padding:8px;
+    margin-top:14px;
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(6px);
+    transition: opacity .18s ease, transform .18s ease, visibility .18s ease;
+    z-index:50;
+    box-shadow:0 18px 40px rgba(0,0,0,0.35);
+  }
+  .main-nav ul li.has-dropdown:hover .services-dropdown,
+  .main-nav ul li.has-dropdown.open .services-dropdown{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
+  }
+  .services-dropdown a{
+    display:block;
+    padding:10px 12px;
+    font-size:14px;
+    color:#EDEFF2;
+    border-radius:4px;
+    text-decoration:none;
+    white-space:nowrap;
+  }
+  .services-dropdown a:hover{
+    background:rgba(242,169,59,0.12);
+    color:#F2A93B;
+  }
+  .services-dropdown .dropdown-divider{
+    height:1px;
+    background:rgba(255,255,255,0.08);
+    margin:6px 4px;
+  }
+  @media (max-width: 880px){
+    .services-dropdown{
+      position:static;
+      opacity:1;
+      visibility:visible;
+      transform:none;
+      display:none;
+      margin-top:6px;
+      box-shadow:none;
+      border:none;
+      background:transparent;
+      padding-left:12px;
+    }
+    .main-nav ul li.has-dropdown.open .services-dropdown{
+      display:block;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <svg class="mark" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="1" y="1" width="28" height="28" rx="1" stroke="#1C5D8C" stroke-width="1.2"/>
+        <path d="M15 6L15 24M6 15L24 15" stroke="#1C5D8C" stroke-width="1"/>
+        <circle cx="15" cy="15" r="5" fill="#F2A93B"/>
+      </svg>
+      <span>Daniel Solar
+        <span class="name-sub">Engineering &amp; Design</span>
+      </span>
+    </a>
+    <nav class="main-nav" id="main-nav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li class="has-dropdown" id="services-nav-item">
+          <a href="services.html" id="services-nav-link">Services</a>
+          <div class="services-dropdown">
+            <a href="services.html#design">PV System Design</a>
+            <a href="services.html#permitting">Permit Plan Sets &amp; PE Stamps</a>
+            <a href="services.html#review">Structural &amp; Electrical Review</a>
+            <a href="services.html#interconnection">Interconnection &amp; Utility Applications</a>
+            <a href="services.html#ev">EV Charging Design &amp; Engineering</a>
+            <div class="dropdown-divider"></div>
+            <a href="services.html#commercial-full">Commercial &amp; Utility-Scale Design</a>
+            <a href="services.html#net-metering-full">Net Metering</a>
+            <a href="services.html#california-mandates-full">California Energy Mandates</a>
+          </div>
+        </li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="tel:+18584226880" class="tel-link">+1 (858) 422-6880</a>
+        <a href="contact.html" class="btn btn-primary btn-cad">Start a Project</a>
+      </div>
+    </nav>
+    <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="eyebrow">ABOUT US</div>
+      <h1>Solar's paperwork problem, solved by engineers who'd rather be designing.</h1>
+      <p>Daniel Solar started as one engineer's frustration with slow permit turnarounds — and grew into a network built to fix it.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="grid-2" style="background:transparent; gap:64px; align-items:start;">
+        <div class="reveal">
+          <div class="eyebrow">HOW IT STARTED</div>
+          <h2 style="margin-top:16px; font-size:30px;">Named after the engineer who got tired of the bottleneck.</h2>
+          <p style="margin-top:18px; color:var(--ink-70); font-size:15.5px; line-height:1.8;">Daniel spent a decade stamping structural drawings for solar installers, and watched the same thing happen on repeat: a strong sales team, a crew ready to climb the roof, and a project stuck for weeks waiting on a plan set. The bottleneck was never the panels — it was the paperwork behind them.</p>
+          <p style="margin-top:16px; color:var(--ink-70); font-size:15.5px; line-height:1.8;">So the firm was built around a simple rule: separate the engineering from the sales cycle, standardize what can be standardized, and put a licensed engineer's stamp on it fast enough that the crew is never waiting. What began as a two-person practice reviewing rooftop layouts is now a distributed network of engineers licensed across more than 40 countries, running the same intake-to-stamp process on every project.</p>
+        </div>
+        <div class="reveal">
+          <div class="eyebrow">HOW WE WORK</div>
+          <h2 style="margin-top:16px; font-size:30px;">A licensed-engineer network, not a drafting mill.</h2>
+          <p style="margin-top:18px; color:var(--ink-70); font-size:15.5px; line-height:1.8;">Every plan set is produced and stamped by an engineer licensed in the project's own jurisdiction — never a template with a new logo dropped on it. Our internal team handles intake, code research, and utility follow-up; our engineering network handles the calculations and the stamp. That split is what lets us hold a 48–72 hour standard turnaround without cutting corners on review.</p>
+          <div class="value-grid">
+            <div class="value-item">
+              <h4>Licensed, not generic</h4>
+              <p>Every stamp comes from an engineer registered in that specific state, province, or country.</p>
+            </div>
+            <div class="value-item">
+              <h4>Fixed scope, fixed price</h4>
+              <p>You see what a service includes and what it costs before you order it — no surprise change orders.</p>
+            </div>
+            <div class="value-item">
+              <h4>We stay through inspection</h4>
+              <p>Redlines and inspector questions are covered as part of the original order, not billed separately.</p>
+            </div>
+            <div class="value-item">
+              <h4>Built for installers</h4>
+              <p>Every workflow is designed around a crew's schedule, not an office's — turnaround is the product.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">LEADERSHIP</div>
+        <h2>The people behind the stamp.</h2>
+        <p>A small core team runs intake, code compliance, and quality control across the entire engineering network.</p>
+      </div>
+      <div class="team-grid reveal">
+        <div class="team-card">
+          <div class="team-photo">
+            <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="14" r="7" stroke="#1C5D8C" stroke-width="1.3"/><path d="M6 36C6 27 12 22 20 22C28 22 34 27 34 36" stroke="#1C5D8C" stroke-width="1.3"/></svg>
+          </div>
+          <h4>Daniel R.</h4>
+          <div class="role">Founder &amp; Principal Engineer</div>
+          <div class="lic">PE — Structural, 14 yrs in PV</div>
+        </div>
+        <div class="team-card">
+          <div class="team-photo">
+            <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="14" r="7" stroke="#1C5D8C" stroke-width="1.3"/><path d="M6 36C6 27 12 22 20 22C28 22 34 27 34 36" stroke="#1C5D8C" stroke-width="1.3"/></svg>
+          </div>
+          <h4>Amara O.</h4>
+          <div class="role">Head of Electrical Engineering</div>
+          <div class="lic">PE — Electrical, 11 yrs in PV</div>
+        </div>
+        <div class="team-card">
+          <div class="team-photo">
+            <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="14" r="7" stroke="#1C5D8C" stroke-width="1.3"/><path d="M6 36C6 27 12 22 20 22C28 22 34 27 34 36" stroke="#1C5D8C" stroke-width="1.3"/></svg>
+          </div>
+          <h4>Wei T.</h4>
+          <div class="role">Director of Interconnection</div>
+          <div class="lic">Utility relations, 9 yrs</div>
+        </div>
+        <div class="team-card">
+          <div class="team-photo">
+            <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="14" r="7" stroke="#1C5D8C" stroke-width="1.3"/><path d="M6 36C6 27 12 22 20 22C28 22 34 27 34 36" stroke="#1C5D8C" stroke-width="1.3"/></svg>
+          </div>
+          <h4>Layla H.</h4>
+          <div class="role">Quality &amp; Code Compliance Lead</div>
+          <div class="lic">Code review, 8 yrs</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="cta-band reveal">
+        <h2>Want to see how the network handles your region?</h2>
+        <div class="cta-actions">
+          <a href="contact.html" class="btn btn-amber btn-cad">Talk to an Engineer</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand">
+          <svg class="mark" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="1" width="28" height="28" rx="1" stroke="#F2A93B" stroke-width="1.2"/>
+            <path d="M15 6L15 24M6 15L24 15" stroke="#F2A93B" stroke-width="1"/>
+            <circle cx="15" cy="15" r="5" fill="#F2A93B"/>
+          </svg>
+          <span>Daniel Solar</span>
+        </a>
+        <p>Licensed solar engineering and permit design, delivered digitally to installers and property owners in more than 40 countries.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="services.html#design">PV System Design</a></li>
+          <li><a href="services.html#permitting">Permit Plan Sets</a></li>
+          <li><a href="commercial-solar-design.html">Commercial &amp; Utility-Scale</a></li>
+          <li><a href="services.html#ev">EV Charging Design</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:info@danielsolared.com">info@danielsolared.com</a></li>
+          <li><a href="tel:+18584226880">+1 (858) 422-6880</a></li>
+          <li><span style="font-size:14px;">Remote-first engineering team<br>Licensed across 40+ regions</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Daniel Solar. All rights reserved.</span>
+      <span>DWG NO. 2026-004 · REV C</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  // Mobile-friendly dropdown toggle for "Services" (matches services.html behavior)
+  (function () {
+    var navItem = document.getElementById('services-nav-item');
+    var navLink = document.getElementById('services-nav-link');
+    if (!navItem || !navLink) return;
+
+    navLink.addEventListener('click', function (e) {
+      var isMobile = window.matchMedia('(max-width: 880px)').matches;
+      if (isMobile) {
+        e.preventDefault();
+        navItem.classList.toggle('open');
+      }
+    });
+
+    document.addEventListener('click', function (e) {
+      var isMobile = window.matchMedia('(max-width: 880px)').matches;
+      if (isMobile && !navItem.contains(e.target)) {
+        navItem.classList.remove('open');
+      }
+    });
+  })();
+</script>
+</body>
+</html>

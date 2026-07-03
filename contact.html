@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Start a Project — Daniel Solar</title>
+<meta name="description" content="Request a quote for solar PV design, permit plan sets, structural review, or EV charging engineering. Response within one business day.">
+<link rel="canonical" href="https://danielssolar.com/contact.html">
+
+<!-- Favicons -->
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0B1B2B">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Daniel Solar">
+<meta property="og:title" content="Start a Project — Daniel Solar">
+<meta property="og:description" content="Request a quote for solar PV design, permit plan sets, structural review, or EV charging engineering. Response within one business day.">
+<meta property="og:image" content="https://danielssolar.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://danielssolar.com/contact.html">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Start a Project — Daniel Solar">
+<meta name="twitter:description" content="Request a quote for solar PV design, permit plan sets, structural review, or EV charging engineering. Response within one business day.">
+<meta name="twitter:image" content="https://danielssolar.com/assets/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .contact-layout{display:grid; grid-template-columns:1fr 1.3fr; gap:56px; align-items:start;}
+  .contact-info h2{font-size:26px; margin-top:16px;}
+  .info-row{display:flex; gap:14px; padding:18px 0; border-bottom:1px solid var(--line-soft);}
+  .info-row .ico{width:20px; height:20px; flex:none; color:var(--blue); margin-top:2px;}
+  .info-row h4{font-size:14.5px;}
+  .info-row p{font-size:13.5px; color:var(--ink-70); margin-top:3px;}
+  .email-line{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+  .copy-email-btn{
+    display:inline-flex; align-items:center; gap:5px;
+    border:1px solid var(--line-soft); background:transparent;
+    color:var(--ink-70); font-size:11.5px; font-family:var(--font-body);
+    padding:3px 9px; border-radius:20px; cursor:pointer;
+    transition: border-color .15s ease, color .15s ease, background .15s ease;
+  }
+  .copy-email-btn:hover{border-color:var(--blue); color:var(--blue);}
+  .copy-email-btn svg{width:12px; height:12px;}
+  .copy-email-btn.copied{border-color:#2E7D32; color:#2E7D32; background:#EAF6EC;}
+  @media (max-width:960px){.contact-layout{grid-template-columns:1fr;}}
+
+  /* Services dropdown (matches services.html) */
+  .main-nav ul li.has-dropdown{
+    position: relative;
+  }
+  .main-nav ul li.has-dropdown > a{
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .main-nav ul li.has-dropdown > a::after{
+    content:"";
+    width:6px;
+    height:6px;
+    border-right:1.5px solid currentColor;
+    border-bottom:1.5px solid currentColor;
+    transform: rotate(45deg);
+    margin-top:-3px;
+    transition: transform .18s ease;
+  }
+  .main-nav ul li.has-dropdown:hover > a::after,
+  .main-nav ul li.has-dropdown.open > a::after{
+    transform: rotate(225deg);
+    margin-top:3px;
+  }
+  .services-dropdown{
+    position:absolute;
+    top:100%;
+    left:0;
+    min-width:260px;
+    background:#0B1B2B;
+    border:1px solid rgba(242,169,59,0.25);
+    border-radius:6px;
+    padding:8px;
+    margin-top:14px;
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(6px);
+    transition: opacity .18s ease, transform .18s ease, visibility .18s ease;
+    z-index:50;
+    box-shadow:0 18px 40px rgba(0,0,0,0.35);
+  }
+  .main-nav ul li.has-dropdown:hover .services-dropdown,
+  .main-nav ul li.has-dropdown.open .services-dropdown{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
+  }
+  .services-dropdown a{
+    display:block;
+    padding:10px 12px;
+    font-size:14px;
+    color:#EDEFF2;
+    border-radius:4px;
+    text-decoration:none;
+    white-space:nowrap;
+  }
+  .services-dropdown a:hover{
+    background:rgba(242,169,59,0.12);
+    color:#F2A93B;
+  }
+  .services-dropdown .dropdown-divider{
+    height:1px;
+    background:rgba(255,255,255,0.08);
+    margin:6px 4px;
+  }
+  @media (max-width: 880px){
+    .services-dropdown{
+      position:static;
+      opacity:1;
+      visibility:visible;
+      transform:none;
+      display:none;
+      margin-top:6px;
+      box-shadow:none;
+      border:none;
+      background:transparent;
+      padding-left:12px;
+    }
+    .main-nav ul li.has-dropdown.open .services-dropdown{
+      display:block;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <svg class="mark" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="1" y="1" width="28" height="28" rx="1" stroke="#1C5D8C" stroke-width="1.2"/>
+        <path d="M15 6L15 24M6 15L24 15" stroke="#1C5D8C" stroke-width="1"/>
+        <circle cx="15" cy="15" r="5" fill="#F2A93B"/>
+      </svg>
+      <span>Daniel Solar
+        <span class="name-sub">Engineering &amp; Design</span>
+      </span>
+    </a>
+    <nav class="main-nav" id="main-nav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li class="has-dropdown" id="services-nav-item">
+          <a href="services.html" id="services-nav-link">Services</a>
+          <div class="services-dropdown">
+            <a href="services.html#design">PV System Design</a>
+            <a href="services.html#permitting">Permit Plan Sets &amp; PE Stamps</a>
+            <a href="services.html#review">Structural &amp; Electrical Review</a>
+            <a href="services.html#interconnection">Interconnection &amp; Utility Applications</a>
+            <a href="services.html#ev">EV Charging Design &amp; Engineering</a>
+            <div class="dropdown-divider"></div>
+            <a href="services.html#commercial-full">Commercial &amp; Utility-Scale Design</a>
+            <a href="services.html#net-metering-full">Net Metering</a>
+            <a href="services.html#california-mandates-full">California Energy Mandates</a>
+          </div>
+        </li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="tel:+18584226880" class="tel-link">+1 (858) 422-6880</a>
+        <a href="contact.html" class="btn btn-primary btn-cad">Start a Project</a>
+      </div>
+    </nav>
+    <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="eyebrow">START A PROJECT</div>
+      <h1>Tell us about the site. We'll scope the engineering.</h1>
+      <p>Fill in what you know — even a utility bill and a few photos are enough to get an initial scope and quote back within one business day.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="contact-layout">
+
+        <div class="contact-info reveal">
+          <div class="eyebrow">GET IN TOUCH</div>
+          <h2>Prefer to talk it through first?</h2>
+          <div class="info-row">
+            <svg class="ico" viewBox="0 0 24 24" fill="none"><path d="M4 5h16v14H4z" stroke="currentColor" stroke-width="1.3"/><path d="M4 6l8 7 8-7" stroke="currentColor" stroke-width="1.3"/></svg>
+            <div><h4>Email</h4><p class="email-line"><a href="mailto:info@danielsolared.com">info@danielsolared.com</a><button type="button" class="copy-email-btn" id="copy-email-btn" data-email="info@danielsolared.com"><svg viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="12" height="12" rx="1.5" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V6" stroke="currentColor" stroke-width="1.6"/></svg><span id="copy-email-label">Copy</span></button></p></div>
+          </div>
+          <div class="info-row">
+            <svg class="ico" viewBox="0 0 24 24" fill="none"><path d="M6 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L17 13l5 2v4a2 2 0 0 1-2 2C10.5 21 3 13.5 3 5a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.2"/></svg>
+            <div><h4>Phone</h4><p><a href="tel:+18584226880">+1 (858) 422-6880</a> · Mon–Fri, 8am–7pm ET</p></div>
+          </div>
+          <div class="info-row">
+            <svg class="ico" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="9" r="2.5" stroke="currentColor" stroke-width="1.2"/></svg>
+            <div><h4>Delivery network</h4><p>Remote-first engineering team, licensed across 40+ countries</p></div>
+          </div>
+          <div class="info-row" style="border-bottom:none;">
+            <svg class="ico" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.2"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.2"/></svg>
+            <div><h4>Response time</h4><p>Quotes returned within 1 business day; plan sets in 48–72 hrs</p></div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="form-panel">
+            <form id="quote-form" action="https://formspree.io/f/xkolpqod" method="POST" novalidate>
+              <input type="hidden" name="_subject" value="New solar project request — danielssolar.com">
+              <div class="field-row">
+                <div class="field">
+                  <label for="fname">Full name <span class="unit">required</span></label>
+                  <input type="text" id="fname" name="fname" required>
+                </div>
+                <div class="field">
+                  <label for="email">Email <span class="unit">required</span></label>
+                  <input type="email" id="email" name="email" required>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="phone">Phone</label>
+                  <input type="tel" id="phone" name="phone">
+                </div>
+                <div class="field">
+                  <label for="company">Company <span class="unit">if installer</span></label>
+                  <input type="text" id="company" name="company">
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="location">Project location (city, country) <span class="unit">required</span></label>
+                <input type="text" id="location" name="location" required>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="proptype">Property type</label>
+                  <select id="proptype" name="proptype">
+                    <option>Residential</option>
+                    <option>Commercial</option>
+                    <option>Utility-scale</option>
+                    <option>EV charging site</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="service">Service needed</label>
+                  <select id="service" name="service">
+                    <option>PV System Design</option>
+                    <option>Permit Plan Set &amp; PE Stamp</option>
+                    <option>Structural / Electrical Review</option>
+                    <option>Interconnection &amp; Utility Application</option>
+                    <option>Commercial / Utility-Scale Design</option>
+                    <option>EV Charging Design</option>
+                    <option>Not sure yet</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="size">Estimated system size <span class="unit">kW, if known</span></label>
+                <input type="text" id="size" name="size" placeholder="e.g. 8 kW, or leave blank">
+              </div>
+
+              <div class="field">
+                <label for="message">Project details</label>
+                <textarea id="message" name="message" placeholder="Roof type, timeline, utility bill info, or anything else that helps us scope this."></textarea>
+              </div>
+
+              <div class="field-check">
+                <input type="checkbox" id="consent" name="consent">
+                <label for="consent" style="text-transform:none; font-family:var(--font-body); font-size:13px; color:var(--ink-70);">I agree to be contacted about this project by email or phone.</label>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-cad" style="margin-top:8px; width:100%; justify-content:center;">Request a Quote</button>
+              <p class="form-note">We respond to every request within one business day. No spam, no shared contact lists.</p>
+            </form>
+            <div class="form-success" id="form-success">
+              Thanks — your request has been received. An engineer will follow up by email within one business day with next steps and a scoped quote.
+            </div>
+            <div class="form-success" id="form-error" style="background:#FBEAEA; border-color:#C0392B; color:#8C2E20;">
+              Something went wrong sending this — please try again, or email us directly at <a href="mailto:info@danielsolared.com" style="text-decoration:underline;">info@danielsolared.com</a>.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand">
+          <svg class="mark" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="1" width="28" height="28" rx="1" stroke="#F2A93B" stroke-width="1.2"/>
+            <path d="M15 6L15 24M6 15L24 15" stroke="#F2A93B" stroke-width="1"/>
+            <circle cx="15" cy="15" r="5" fill="#F2A93B"/>
+          </svg>
+          <span>Daniel Solar</span>
+        </a>
+        <p>Licensed solar engineering and permit design, delivered digitally to installers and property owners in more than 40 countries.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="services.html#design">PV System Design</a></li>
+          <li><a href="services.html#permitting">Permit Plan Sets</a></li>
+          <li><a href="commercial-solar-design.html">Commercial &amp; Utility-Scale</a></li>
+          <li><a href="services.html#ev">EV Charging Design</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:info@danielsolared.com">info@danielsolared.com</a></li>
+          <li><a href="tel:+18584226880">+1 (858) 422-6880</a></li>
+          <li><span style="font-size:14px;">Remote-first engineering team<br>Licensed across 40+ regions</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Daniel Solar. All rights reserved.</span>
+      <span>DWG NO. 2026-005 · REV C</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  (function () {
+    var btn = document.getElementById('copy-email-btn');
+    var label = document.getElementById('copy-email-label');
+    if (!btn || !label) return;
+
+    btn.addEventListener('click', function () {
+      var email = btn.getAttribute('data-email');
+
+      function showCopied() {
+        label.textContent = 'Copied';
+        btn.classList.add('copied');
+        setTimeout(function () {
+          label.textContent = 'Copy';
+          btn.classList.remove('copied');
+        }, 2000);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(showCopied).catch(function () {
+          fallbackCopy(email, showCopied);
+        });
+      } else {
+        fallbackCopy(email, showCopied);
+      }
+    });
+
+    function fallbackCopy(text, onDone) {
+      var temp = document.createElement('textarea');
+      temp.value = text;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.focus();
+      temp.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(temp);
+      onDone();
+    }
+  })();
+
+  // Mobile-friendly dropdown toggle for "Services" (matches services.html behavior)
+  (function () {
+    var navItem = document.getElementById('services-nav-item');
+    var navLink = document.getElementById('services-nav-link');
+    if (!navItem || !navLink) return;
+
+    navLink.addEventListener('click', function (e) {
+      var isMobile = window.matchMedia('(max-width: 880px)').matches;
+      if (isMobile) {
+        e.preventDefault();
+        navItem.classList.toggle('open');
+      }
+    });
+
+    document.addEventListener('click', function (e) {
+      var isMobile = window.matchMedia('(max-width: 880px)').matches;
+      if (isMobile && !navItem.contains(e.target)) {
+        navItem.classList.remove('open');
+      }
+    });
+  })();
+</script>
+</body>
+</html>

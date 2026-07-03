@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects — Daniel Solar</title>
+<meta name="description" content="A sample of residential, commercial, and utility-scale solar projects engineered and permitted by Daniel Solar.">
+<link rel="canonical" href="https://danielssolar.com/projects.html">
+
+<!-- Favicons -->
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0B1B2B">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Daniel Solar">
+<meta property="og:title" content="Projects — Daniel Solar">
+<meta property="og:description" content="A sample of residential, commercial, and utility-scale solar projects engineered and permitted by Daniel Solar.">
+<meta property="og:image" content="https://danielssolar.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://danielssolar.com/projects.html">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Projects — Daniel Solar">
+<meta name="twitter:description" content="A sample of residential, commercial, and utility-scale solar projects engineered and permitted by Daniel Solar.">
+<meta name="twitter:image" content="https://danielssolar.com/assets/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .filter-bar{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:48px;}
+  .filter-btn{
+    font-family:var(--font-mono); font-size:12px; text-transform:uppercase; letter-spacing:0.05em;
+    padding:9px 16px; border:1px solid var(--line); background:var(--white); color:var(--ink-70);
+    border-radius:var(--radius); transition:all .15s ease;
+  }
+  .filter-btn.active, .filter-btn:hover{background:var(--ink); color:#fff; border-color:var(--ink);}
+  .proj-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line);}
+  .proj-card{background:var(--white); position:relative;}
+  .proj-thumb{
+    aspect-ratio:4/3; position:relative; overflow:hidden;
+    background-color:var(--paper);
+  }
+  .proj-thumb img{
+    width:100%; height:100%; object-fit:cover; display:block;
+    transition: transform .35s ease;
+  }
+  .proj-card:hover .proj-thumb img{ transform: scale(1.05); }
+  .proj-body{padding:24px;}
+  .proj-tag{font-family:var(--font-mono); font-size:11px; color:var(--blue); text-transform:uppercase; letter-spacing:0.05em;}
+  .proj-body h3{font-size:17px; margin-top:10px;}
+  .proj-body .proj-loc{font-size:13px; color:var(--ink-45); margin-top:4px;}
+  .proj-specs{display:flex; gap:16px; margin-top:16px; font-family:var(--font-mono); font-size:11.5px; color:var(--ink-70); border-top:1px solid var(--line-soft); padding-top:14px;}
+  @media (max-width:860px){.proj-grid{grid-template-columns:1fr;}}
+  @media (min-width:861px) and (max-width:1100px){.proj-grid{grid-template-columns:repeat(2,1fr);}}
+
+  /* Services dropdown (matches services.html) */
+  .main-nav ul li.has-dropdown{
+    position: relative;
+  }
+  .main-nav ul li.has-dropdown > a{
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .main-nav ul li.has-dropdown > a::after{
+    content:"";
+    width:6px;
+    height:6px;
+    border-right:1.5px solid currentColor;
+    border-bottom:1.5px solid currentColor;
+    transform: rotate(45deg);
+    margin-top:-3px;
+    transition: transform .18s ease;
+  }
+  .main-nav ul li.has-dropdown:hover > a::after,
+  .main-nav ul li.has-dropdown.open > a::after{
+    transform: rotate(225deg);
+    margin-top:3px;
+  }
+  .services-dropdown{
+    position:absolute;
+    top:100%;
+    left:0;
+    min-width:260px;
+    background:#0B1B2B;
+    border:1px solid rgba(242,169,59,0.25);
+    border-radius:6px;
+    padding:8px;
+    margin-top:14px;
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(6px);
+    transition: opacity .18s ease, transform .18s ease, visibility .18s ease;
+    z-index:50;
+    box-shadow:0 18px 40px rgba(0,0,0,0.35);
+  }
+  .main-nav ul li.has-dropdown:hover .services-dropdown,
+  .main-nav ul li.has-dropdown.open .services-dropdown{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
+  }
+  .services-dropdown a{
+    display:block;
+    padding:10px 12px;
+    font-size:14px;
+    color:#EDEFF2;
+    border-radius:4px;
+    text-decoration:none;
+    white-space:nowrap;
+  }
+  .services-dropdown a:hover{
+    background:rgba(242,169,59,0.12);
+    color:#F2A93B;
+  }
+  .services-dropdown .dropdown-divider{
+    height:1px;
+    background:rgba(255,255,255,0.08);
+    margin:6px 4px;
+  }
+  @media (max-width: 880px){
+    .services-dropdown{
+      position:static;
+      opacity:1;
+      visibility:visible;
+      transform:none;
+      display:none;
+      margin-top:6px;
+      box-shadow:none;
+      border:none;
+      background:transparent;
+      padding-left:12px;
+    }
+    .main-nav ul li.has-dropdown.open .services-dropdown{
+      display:block;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <svg class="mark" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="1" y="1" width="28" height="28" rx="1" stroke="#1C5D8C" stroke-width="1.2"/>
+        <path d="M15 6L15 24M6 15L24 15" stroke="#1C5D8C" stroke-width="1"/>
+        <circle cx="15" cy="15" r="5" fill="#F2A93B"/>
+      </svg>
+      <span>Daniel Solar
+        <span class="name-sub">Engineering &amp; Design</span>
+      </span>
+    </a>
+    <nav class="main-nav" id="main-nav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li class="has-dropdown" id="services-nav-item">
+          <a href="services.html" id="services-nav-link">Services</a>
+          <div class="services-dropdown">
+            <a href="services.html#design">PV System Design</a>
+            <a href="services.html#permitting">Permit Plan Sets &amp; PE Stamps</a>
+            <a href="services.html#review">Structural &amp; Electrical Review</a>
+            <a href="services.html#interconnection">Interconnection &amp; Utility Applications</a>
+            <a href="services.html#ev">EV Charging Design &amp; Engineering</a>
+            <div class="dropdown-divider"></div>
+            <a href="services.html#commercial-full">Commercial &amp; Utility-Scale Design</a>
+            <a href="services.html#net-metering-full">Net Metering</a>
+            <a href="services.html#california-mandates-full">California Energy Mandates</a>
+          </div>
+        </li>
+        <li><a href="projects.html" class="active">Projects</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="tel:+18584226880" class="tel-link">+1 (858) 422-6880</a>
+        <a href="contact.html" class="btn btn-primary btn-cad">Start a Project</a>
+      </div>
+    </nav>
+    <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="eyebrow">PROJECT ARCHIVE</div>
+      <h1>A sample of what's crossed the drafting table.</h1>
+      <p>Residential rooftops, commercial arrays, and utility-scale ground mounts — a representative slice of the 12,400+ projects we've engineered.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="filter-bar reveal">
+        <button class="filter-btn active" data-filter="all">All Projects</button>
+        <button class="filter-btn" data-filter="residential">Residential</button>
+        <button class="filter-btn" data-filter="commercial">Commercial</button>
+        <button class="filter-btn" data-filter="utility">Utility-Scale</button>
+        <button class="filter-btn" data-filter="ev">EV Charging</button>
+      </div>
+
+      <div class="proj-grid reveal" id="proj-grid">
+
+        <div class="proj-card" data-cat="residential">
+          <div class="proj-thumb">
+            <img src="meadow-ridge-residence.jpg" alt="Residential rooftop solar installation" loading="lazy">
+          </div>
+          <div class="proj-body">
+            <div class="proj-tag">Residential · Rooftop</div>
+            <h3>Los Angeles</h3>
+            <div class="proj-loc"></div>
+            <div class="proj-specs"><span>8.4 kW</span><span>24 modules</span><span>PTO in 6 wks</span></div>
+          </div>
+        </div>
+
+        <div class="proj-card" data-cat="commercial">
+          <div class="proj-thumb">
+            <img src="harbour-logistics-facility.jpg" alt="Commercial warehouse rooftop solar array" loading="lazy">
+          </div>
+          <div class="proj-body">
+            <div class="proj-tag">Commercial · Warehouse Roof</div>
+            <h3>Orange County</h3>
+            <div class="proj-loc"></div>
+            <div class="proj-specs"><span>640 kW</span><span>1,480 modules</span><span>PTO in 11 wks</span></div>
+          </div>
+        </div>
+
+        <div class="proj-card" data-cat="utility">
+          <div class="proj-thumb">
+            <img src="kharan-solar-field.jpg" alt="Utility-scale ground-mount solar farm" loading="lazy">
+          </div>
+          <div class="proj-body">
+            <div class="proj-tag">Utility-Scale · Ground Mount</div>
+            <h3>San Diego County</h3>
+            <div class="proj-loc"></div>
+            <div class="proj-specs"><span>3.2 MW</span><span>7,600 modules</span><span>PTO in 16 wks</span></div>
+          </div>
+        </div>
+
+        <div class="proj-card" data-cat="residential">
+          <div class="proj-thumb">
+            <img src="clifton-beach-house.jpg" alt="Residential re-roof with new solar array" loading="lazy">
+          </div>
+          <div class="proj-body">
+            <div class="proj-tag">Residential · Re-roof + Solar</div>
+            <h3>San Bernardino County</h3>
+            <div class="proj-loc"></div>
+            <div class="proj-specs"><span>6.1 kW</span><span>16 modules</span><span>PTO in 5 wks</span></div>
+          </div>
+        </div>
+
+        <div class="proj-card" data-cat="ev">
+          <div class="proj-thumb">
+            <img src="northline-delivery-depot.jpg" alt="EV fleet charging depot" loading="lazy">
+          </div>
+          <div class="proj-body">
+            <div class="proj-tag">EV Charging · Fleet Depot</div>
+            <h3>San Francisco County</h3>
+            <div class="proj-loc"></div>
+            <div class="proj-specs"><span>18 chargers</span><span>DCFC + L2</span><span>Live in 9 wks</span></div>
+          </div>
+        </div>
+
+        <div class="proj-card" data-cat="commercial">
+          <div class="proj-thumb">
+            <img src="meridian-business-park.jpg" alt="Commercial solar carport array" loading="lazy">
+          </div>
+          <div class="proj-body">
+            <div class="proj-tag">Commercial · Carport Array</div>
+            <h3> Los Angeles County</h3>
+            <div class="proj-loc"></div>
+            <div class="proj-specs"><span>1.1 MW</span><span>2,040 modules</span><span>PTO in 13 wks</span></div>
+          </div>
+        </div>
+
+        <div class="proj-card" data-cat="utility">
+          <div class="proj-thumb">
+            <img src="riverbend-solar-farm.jpg" alt="Large ground-mount solar farm array" loading="lazy">
+          </div>
+          <div class="proj-body">
+            <div class="proj-tag">Utility-Scale · Ground Mount</div>
+            <h3>Orange County</h3>
+            <div class="proj-loc"></div>
+            <div class="proj-specs"><span>4.6 MW</span><span>10,200 modules</span><span>PTO in 18 wks</span></div>
+          </div>
+        </div>
+
+        <div class="proj-card" data-cat="residential">
+          <div class="proj-thumb">
+            <img src="ashcombe-terrace.jpg" alt="New-build residential rooftop solar array" loading="lazy">
+          </div>
+          <div class="proj-body">
+            <div class="proj-tag">Residential · New Build</div>
+            <h3>San Diego County</h3>
+            <div class="proj-loc"></div>
+            <div class="proj-specs"><span>10.2 kW</span><span>28 modules</span><span>PTO in 7 wks</span></div>
+          </div>
+        </div>
+
+        <div class="proj-card" data-cat="ev">
+          <div class="proj-thumb">
+            <img src="sunport-mall-charging-hub.jpg" alt="Retail site EV charging hub" loading="lazy">
+          </div>
+          <div class="proj-body">
+            <div class="proj-tag">EV Charging · Retail Site</div>
+            <h3>San Bernardino County</h3>
+            <div class="proj-loc"></div>
+            <div class="proj-specs"><span>12 chargers</span><span>Solar-paired</span><span>Live in 8 wks</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="cta-band reveal">
+        <h2>Want your project on this list?</h2>
+        <div class="cta-actions">
+          <a href="contact.html" class="btn btn-amber btn-cad">Start Your Design</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand">
+          <svg class="mark" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="1" width="28" height="28" rx="1" stroke="#F2A93B" stroke-width="1.2"/>
+            <path d="M15 6L15 24M6 15L24 15" stroke="#F2A93B" stroke-width="1"/>
+            <circle cx="15" cy="15" r="5" fill="#F2A93B"/>
+          </svg>
+          <span>Daniel Solar</span>
+        </a>
+        <p>Licensed solar engineering and permit design, delivered digitally to installers and property owners in more than 40 countries.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="services.html#design">PV System Design</a></li>
+          <li><a href="services.html#permitting">Permit Plan Sets</a></li>
+          <li><a href="services.html#commercial-full">Commercial &amp; Utility-Scale</a></li>
+          <li><a href="services.html#ev">EV Charging Design</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:info@danielsolared.com">info@danielsolared.com</a></li>
+          <li><a href="tel:+18584226880">+1 (858) 422-6880</a></li>
+          <li><span style="font-size:14px;">Remote-first engineering team<br>Licensed across 40+ regions</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Daniel Solar. All rights reserved.</span>
+      <span>DWG NO. 2026-003 · REV C</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.proj-card');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      cards.forEach(card => {
+        card.style.display = (f === 'all' || card.dataset.cat === f) ? '' : 'none';
+      });
+    });
+  });
+
+  // Mobile-friendly dropdown toggle for "Services" (matches services.html behavior)
+  (function () {
+    var navItem = document.getElementById('services-nav-item');
+    var navLink = document.getElementById('services-nav-link');
+    if (!navItem || !navLink) return;
+
+    navLink.addEventListener('click', function (e) {
+      var isMobile = window.matchMedia('(max-width: 880px)').matches;
+      if (isMobile) {
+        e.preventDefault();
+        navItem.classList.toggle('open');
+      }
+    });
+
+    document.addEventListener('click', function (e) {
+      var isMobile = window.matchMedia('(max-width: 880px)').matches;
+      if (isMobile && !navItem.contains(e.target)) {
+        navItem.classList.remove('open');
+      }
+    });
+  })();
+</script>
+</body>
+</html>

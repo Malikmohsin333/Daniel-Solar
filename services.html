@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services — Daniel Solar Engineering and Design</title>
+<meta name="description" content="PV system design, permit plan sets, structural &amp; electrical review, interconnection support, commercial-scale design, EV charging engineering, and net metering guidance.">
+<link rel="canonical" href="https://danielssolar.com/services.html">
+
+<!-- Favicons -->
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0B1B2B">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Daniel Solar Engineering and Design">
+<meta property="og:title" content="Services — Daniel Solar Engineering and Design">
+<meta property="og:description" content="PV system design, permit plan sets, structural &amp; electrical review, interconnection support, commercial-scale design, EV charging engineering, and net metering guidance.">
+<meta property="og:image" content="https://danielssolar.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://danielssolar.com/services.html">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Services — Daniel Solar Engineering and Design">
+<meta name="twitter:description" content="PV system design, permit plan sets, structural &amp; electrical review, interconnection support, commercial-scale design, EV charging engineering, and net metering guidance.">
+<meta name="twitter:image" content="https://danielssolar.com/assets/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+<!-- Extra styling for the Services dropdown (kept local so styles.css does not need editing) -->
+<style>
+  .main-nav ul li.has-dropdown{
+    position: relative;
+  }
+  .main-nav ul li.has-dropdown > a{
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .main-nav ul li.has-dropdown > a::after{
+    content:"";
+    width:6px;
+    height:6px;
+    border-right:1.5px solid currentColor;
+    border-bottom:1.5px solid currentColor;
+    transform: rotate(45deg);
+    margin-top:-3px;
+    transition: transform .18s ease;
+  }
+  .main-nav ul li.has-dropdown:hover > a::after,
+  .main-nav ul li.has-dropdown.open > a::after{
+    transform: rotate(225deg);
+    margin-top:3px;
+  }
+  .services-dropdown{
+    position:absolute;
+    top:100%;
+    left:0;
+    min-width:260px;
+    background:#0B1B2B;
+    border:1px solid rgba(242,169,59,0.25);
+    border-radius:6px;
+    padding:8px;
+    margin-top:14px;
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(6px);
+    transition: opacity .18s ease, transform .18s ease, visibility .18s ease;
+    z-index:50;
+    box-shadow:0 18px 40px rgba(0,0,0,0.35);
+  }
+  .main-nav ul li.has-dropdown:hover .services-dropdown,
+  .main-nav ul li.has-dropdown.open .services-dropdown{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
+  }
+  .services-dropdown a{
+    display:block;
+    padding:10px 12px;
+    font-size:14px;
+    color:#EDEFF2;
+    border-radius:4px;
+    text-decoration:none;
+    white-space:nowrap;
+  }
+  .services-dropdown a:hover{
+    background:rgba(242,169,59,0.12);
+    color:#F2A93B;
+  }
+  .services-dropdown .dropdown-divider{
+    height:1px;
+    background:rgba(255,255,255,0.08);
+    margin:6px 4px;
+  }
+  @media (max-width: 880px){
+    .services-dropdown{
+      position:static;
+      opacity:1;
+      visibility:visible;
+      transform:none;
+      display:none;
+      margin-top:6px;
+      box-shadow:none;
+      border:none;
+      background:transparent;
+      padding-left:12px;
+    }
+    .main-nav ul li.has-dropdown.open .services-dropdown{
+      display:block;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <svg class="mark" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="1" y="1" width="28" height="28" rx="1" stroke="#1C5D8C" stroke-width="1.2"/>
+        <path d="M15 6L15 24M6 15L24 15" stroke="#1C5D8C" stroke-width="1"/>
+        <circle cx="15" cy="15" r="5" fill="#F2A93B"/>
+      </svg>
+      <span>Daniel Solar
+        <span class="name-sub">Engineering &amp; Design</span>
+      </span>
+    </a>
+    <nav class="main-nav" id="main-nav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li class="has-dropdown" id="services-nav-item">
+          <a href="services.html" class="active" id="services-nav-link">Services</a>
+          <div class="services-dropdown">
+            <a href="services.html#design">PV System Design</a>
+            <a href="services.html#permitting">Permit Plan Sets &amp; PE Stamps</a>
+            <a href="services.html#review">Structural &amp; Electrical Review</a>
+            <a href="services.html#interconnection">Interconnection &amp; Utility Applications</a>
+            <a href="services.html#ev">EV Charging Design &amp; Engineering</a>
+            <div class="dropdown-divider"></div>
+            <a href="services.html#commercial-full">Commercial &amp; Utility-Scale Design</a>
+            <a href="services.html#net-metering-full">Net Metering</a>
+            <a href="services.html#california-mandates-full">California Energy Mandates</a>
+          </div>
+        </li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="tel:+18885550142" class="tel-link">+1 (888) 555-0142</a>
+        <a href="contact.html" class="btn btn-primary btn-cad">Start a Project</a>
+      </div>
+    </nav>
+    <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============================================================ -->
+  <!-- CORE SERVICES CATALOG                                        -->
+  <!-- ============================================================ -->
+
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="eyebrow">SERVICE CATALOG</div>
+      <h1>Six engineering services, priced and scoped up front.</h1>
+      <p>Every deliverable below is fixed-scope: you know what you're getting, what it costs, and when it lands — before you order.</p>
+    </div>
+  </section>
+
+  <section class="section" id="design">
+    <div class="wrap">
+      <div class="grid-2" style="background:transparent; gap:64px;">
+        <div class="reveal">
+          <div class="eyebrow">01 / DESIGN</div>
+          <h2 style="margin-top:16px; font-size:30px;">PV System Design</h2>
+          <p style="margin-top:16px; color:var(--ink-70); font-size:15.5px; line-height:1.75;">We model your site's shading and irradiance, size strings against inverter specs, and lay out modules for maximum annual yield within the available roof or ground area. Every layout accounts for setbacks, fire-code pathways, and racking manufacturer constraints — so what we design is what actually gets built.</p>
+          <table class="spec-table" style="margin-top:28px;">
+            <tr><th>Deliverable</th><td>Roof/ground layout, string diagram, shading report</td></tr>
+            <tr><th>Turnaround</th><td>24–48 hours</td></tr>
+            <tr><th>System range</th><td>3 kW residential – 5 MW ground-mount</td></tr>
+          </table>
+        </div>
+        <div class="reveal">
+          <div class="eyebrow">02 / PERMITTING</div>
+          <h2 id="permitting" style="margin-top:16px; font-size:30px; scroll-margin-top:100px;">Permit Plan Sets &amp; PE Stamps</h2>
+          <p style="margin-top:16px; color:var(--ink-70); font-size:15.5px; line-height:1.75;">Jurisdiction-ready drawing sets — site plan, elevation, structural attachment detail, and single/three-line electrical diagram — stamped by an engineer licensed where your project sits. We track code cycles (IRC, IFC, IEC, local amendments) so your submittal doesn't bounce on a technicality.</p>
+          <table class="spec-table" style="margin-top:28px;">
+            <tr><th>Deliverable</th><td>Full plan set with PE/CEng stamp, ready to file</td></tr>
+            <tr><th>Turnaround</th><td>48–72 hours standard, 24-hour rush available</td></tr>
+            <tr><th>Coverage</th><td>Licensed engineers across 40+ countries</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="review">
+    <div class="wrap">
+      <div class="grid-2" style="background:transparent; gap:64px;">
+        <div class="reveal">
+          <div class="eyebrow">03 / REVIEW</div>
+          <h2 style="margin-top:16px; font-size:30px;">Structural &amp; Electrical Review</h2>
+          <p style="margin-top:16px; color:var(--ink-70); font-size:15.5px; line-height:1.75;">Independent load calculations for roof attachment points, ballasted systems, and ground-mount foundations, plus electrical review covering conductor sizing, overcurrent protection, and rapid-shutdown compliance. Built for reviewers, not just for approval — clean enough to defend in a plan-check call.</p>
+          <table class="spec-table" style="margin-top:28px;">
+            <tr><th>Deliverable</th><td>Stamped structural &amp; electrical calculation package</td></tr>
+            <tr><th>Turnaround</th><td>24–48 hours</td></tr>
+            <tr><th>Use case</th><td>New installs, re-roofs, and existing system upgrades</td></tr>
+          </table>
+        </div>
+        <div class="reveal">
+          <div class="eyebrow">04 / INTERCONNECTION</div>
+          <h2 id="interconnection" style="margin-top:16px; font-size:30px; scroll-margin-top:100px;">Interconnection &amp; Utility Applications</h2>
+          <p style="margin-top:16px; color:var(--ink-70); font-size:15.5px; line-height:1.75;">We prepare and track utility interconnection applications, net-metering agreements, and permission-to-operate paperwork — following up on your behalf so a project doesn't stall in someone else's queue after the panels are already on the roof.</p>
+          <table class="spec-table" style="margin-top:28px;">
+            <tr><th>Deliverable</th><td>Utility application package + status tracking</td></tr>
+            <tr><th>Turnaround</th><td>Varies by utility; typically 5–15 business days</td></tr>
+            <tr><th>Includes</th><td>Redline support if the utility requests changes</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="commercial">
+    <div class="wrap">
+      <div class="grid-2" style="background:transparent; gap:64px;">
+        <div class="reveal">
+          <div class="eyebrow">05 / COMMERCIAL</div>
+          <h2 style="margin-top:16px; font-size:30px;">Commercial &amp; Utility-Scale Design</h2>
+          <p style="margin-top:16px; color:var(--ink-70); font-size:15.5px; line-height:1.75;">Rooftop, carport, and ground-mount systems from 100 kW to multi-megawatt scale, including structural analysis for large membrane and metal roofs, medium-voltage interconnection studies, and phased design for multi-building portfolios.</p>
+          <table class="spec-table" style="margin-top:28px;">
+            <tr><th>Deliverable</th><td>Full engineering package, phased for large portfolios</td></tr>
+            <tr><th>Turnaround</th><td>Scoped per project; typically 1–3 weeks</td></tr>
+            <tr><th>System range</th><td>100 kW – 5 MW+</td></tr>
+          </table>
+          <a href="#commercial-full" class="btn btn-outline" style="margin-top:20px;">View Full Commercial Solar Design Details ↓</a>
+        </div>
+        <div class="reveal">
+          <div class="eyebrow">06 / EV CHARGING</div>
+          <h2 id="ev" style="margin-top:16px; font-size:30px; scroll-margin-top:100px;">EV Charging Design &amp; Engineering</h2>
+          <p style="margin-top:16px; color:var(--ink-70); font-size:15.5px; line-height:1.75;">Load studies, service and panel upgrade design, and permit-ready plan sets for Level 2 and DC fast-charging installations — sized to work alongside an existing or planned solar array rather than against it.</p>
+          <table class="spec-table" style="margin-top:28px;">
+            <tr><th>Deliverable</th><td>Load study + stamped EVCS permit set</td></tr>
+            <tr><th>Turnaround</th><td>48–72 hours</td></tr>
+            <tr><th>Use case</th><td>Residential, fleet, and public charging sites</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="cta-band reveal">
+        <h2>Not sure which service your project needs?</h2>
+        <div class="cta-actions">
+          <a href="contact.html" class="btn btn-amber btn-cad">Talk to an Engineer</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- COMMERCIAL SOLAR DESIGN (full page content, merged)          -->
+  <!-- ============================================================ -->
+
+  <section class="page-hero" id="commercial-full" style="scroll-margin-top:90px;">
+    <div class="wrap">
+      <div class="eyebrow">COMMERCIAL &amp; INDUSTRIAL</div>
+      <h1>Commercial solar design that protects your margin, not just your permit.</h1>
+      <p>We engineer commercial PV systems for business owners, EPC developers, and installation contractors — sized, stamped, and structured to perform for twenty-five years, not just to pass a plan check.</p>
+      <div class="cta-actions" style="margin-top:28px;">
+        <a href="contact.html" class="btn btn-amber btn-cad">Request a Commercial Quote</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="commercial-overview">
+    <div class="wrap">
+      <div class="grid-2" style="background:transparent; gap:64px; align-items:center;">
+        <div class="reveal">
+          <div class="eyebrow">OVERVIEW</div>
+          <h2 style="margin-top:16px; font-size:30px;">Design engineering built around your return on investment</h2>
+          <p style="margin-top:16px; color:var(--ink-70); font-size:15.5px; line-height:1.75;">A commercial PV system is a capital asset, and it gets treated like one. Our design team works from your utility bills and interval data — not rules of thumb — to size a system, layout, and equipment list that targets the fastest realistic payback for your site. That means bidding-ready layouts, feasibility reporting, and complete permit sets, all built to hold up under both a plan reviewer's eye and your accountant's.</p>
+        </div>
+        <div class="reveal">
+          <table class="spec-table">
+            <tr><th>Client base</th><td>Business owners, EPC developers, commercial contractors</td></tr>
+            <tr><th>Deliverable</th><td>Feasibility report, bidding layout, full permit set</td></tr>
+            <tr><th>System range</th><td>50 kW rooftop – multi-megawatt ground mount</td></tr>
+            <tr><th>Turnaround</th><td>Scoped per project; typically 1–3 weeks</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="commercial-scale">
+    <div class="wrap">
+      <div class="grid-2" style="background:transparent; gap:64px; align-items:center;">
+        <div class="reveal">
+          <div class="eyebrow">WHY COMMERCIAL PV</div>
+          <h2 style="margin-top:16px; font-size:30px;">Commercial, industrial &amp; utility-scale projects</h2>
+          <p style="margin-top:16px; color:var(--ink-70); font-size:15.5px; line-height:1.75;">An on-site solar array lets a business cut its exposure to pollution-based power generation and rising utility rates in one move, while adding a documented, income-generating asset to the property. Locking in a large share of your own electricity production means budgeting years out with far fewer surprises on the utility line item.</p>
+          <p style="margin-top:16px; color:var(--ink-70); font-size:15.5px; line-height:1.75;">Where demand charges are the real cost driver, our designs go further — pairing array sizing with battery storage, peak-shaving strategy, and self-consumption modeling so the system is solving the problem that's actually on your bill, not just the one that's easiest to design around.</p>
+        </div>
+        <div class="reveal">
+          <table class="spec-table">
+            <tr><th>Demand charge strategy</th><td>Battery storage &amp; peak-shaving system design</td></tr>
+            <tr><th>Rate protection</th><td>Modeled against your actual utility tariff, not averages</td></tr>
+            <tr><th>Asset value</th><td>Documented production data supports resale &amp; refinancing</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="commercial-services-list">
+    <div class="wrap">
+      <div class="eyebrow">WHAT'S INCLUDED</div>
+      <h2 style="margin-top:16px; font-size:30px;">Commercial engineering services</h2>
+      <div class="grid-2" style="margin-top:32px; gap:32px;">
+        <div class="reveal" style="background:transparent;">
+          <table class="spec-table">
+            <tr><th>Feasibility</th><td>Site assessment, production &amp; financial modeling</td></tr>
+            <tr><th>Storage</th><td>Battery sizing &amp; peak-shaving system design</td></tr>
+          </table>
+        </div>
+        <div class="reveal" style="background:transparent;">
+          <table class="spec-table">
+            <tr><th>Support</th><td>Procurement, construction &amp; permitting assistance</td></tr>
+            <tr><th>Lifecycle</th><td>Maintenance planning &amp; ongoing system review</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="commercial-epc">
+    <div class="wrap">
+      <div class="grid-2" style="background:transparent; gap:64px; align-items:center;">
+        <div class="reveal">
+          <div class="eyebrow">FOR EPC DEVELOPERS</div>
+          <h2 style="margin-top:16px; font-size:30px;">Engineering support for EPC developers</h2>
+          <p style="margin-top:16px; color:var(--ink-70); font-size:15.5px; line-height:1.75;">Developers bring us in for streamlined PV design, permitting, and project management on projects for co-ops, municipalities, and other government or institutional clients — work that depends on getting policy and regulatory detail right the first time. We prepare permit-ready designs quickly, cutting the delays and rework that eat into a development timeline.</p>
+        </div>
+        <div class="reveal">
+          <table class="spec-table">
+            <tr><th>Industrial PV</th><td>Application-specific system design</td></tr>
+            <tr><th>Microgrid</th><td>PV microgrid design &amp; integration</td></tr>
+            <tr><th>Storage modeling</th><td>Energy storage sizing &amp; dispatch modeling</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="commercial-contractors">
+    <div class="wrap">
+      <div class="grid-2" style="background:transparent; gap:64px; align-items:center;">
+        <div class="reveal">
+          <div class="eyebrow">FOR CONTRACTORS</div>
+          <h2 style="margin-top:16px; font-size:30px;">Design support for commercial installation contractors</h2>
+          <p style="margin-top:16px; color:var(--ink-70); font-size:15.5px; line-height:1.75;">We work directly with contractors building commercial, agricultural, and industrial PV projects, bringing utility and municipal requirements into the design early so a project stays on schedule at scale. Every layout is checked against consumption data and code compliance before it goes out the door — built to sell, and built to last.</p>
+        </div>
+        <div class="reveal">
+          <table class="spec-table">
+            <tr><th>Battery storage</th><td>Large-scale system design</td></tr>
+            <tr><th>Tracking systems</th><td>Single &amp; dual-axis layout design</td></tr>
+            <tr><th>Proposal support</th><td>Sales-ready electrical &amp; structural layouts</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="commercial-benefits">
+    <div class="wrap">
+      <div class="eyebrow">WHY IT MATTERS</div>
+      <h2 style="margin-top:16px; font-size:30px;">What a well-engineered commercial system gets you</h2>
+      <p style="margin-top:16px; color:var(--ink-70); font-size:15.5px; line-height:1.75; max-width:760px;">A poorly engineered commercial array can look fine on paper and still underperform for years. The difference usually comes down to a handful of details getting real attention at the design stage:</p>
+      <div class="grid-2" style="margin-top:32px; gap:32px;">
+        <div class="reveal" style="background:transparent;">
+          <table class="spec-table">
+            <tr><th>Yield</th><td>Layouts optimized for shading, tilt &amp; local irradiance</td></tr>
+            <tr><th>Durability</th><td>Structural attachment designed for local wind &amp; snow load</td></tr>
+            <tr><th>Compliance</th><td>Local code &amp; utility interconnection built in from the start</td></tr>
+            <tr><th>Custom fit</th><td>Sized to your consumption profile &amp; growth plans</td></tr>
+          </table>
+        </div>
+        <div class="reveal" style="background:transparent;">
+          <table class="spec-table">
+            <tr><th>Monitoring</th><td>Production tracking to catch issues early</td></tr>
+            <tr><th>Revenue</th><td>Net-metering &amp; export modeling where available</td></tr>
+            <tr><th>Uptime</th><td>Fewer callbacks, less unplanned maintenance</td></tr>
+            <tr><th>Financing</th><td>Documentation that stands up to lender &amp; investor review</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="cta-band reveal">
+        <h2>Bring us in on your next commercial project.</h2>
+        <p style="margin-top:8px;">Send us your utility bills and site details — we'll scope the design and turn around a proposal.</p>
+        <div class="cta-actions">
+          <a href="contact.html" class="btn btn-amber btn-cad">Talk to an Engineer</a>
+          <a href="tel:+18885550142" class="btn btn-outline">+1 (888) 555-0142</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- NET METERING (full page content, merged)                     -->
+  <!-- ============================================================ -->
+
+  <section class="page-hero" id="net-metering-full" style="scroll-margin-top:90px;">
+    <div class="wrap">
+      <div class="eyebrow">NET METERING</div>
+      <h1>Understand net metering before you size the system.</h1>
+      <p>Net metering can be the difference between a solar array that pays for itself in a few years and one that quietly underdelivers. Here's how it actually works, and what to check before you assume it applies to your project.</p>
+      <div class="cta-actions" style="margin-top:28px;">
+        <a href="contact.html" class="btn btn-amber btn-cad">Ask About Your Utility</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="nm-how-it-works">
+    <div class="wrap">
+      <div class="grid-2" style="background:transparent; gap:64px; align-items:center;">
+        <div class="reveal">
+          <div class="eyebrow">HOW IT WORKS</div>
+          <h2 style="margin-top:16px; font-size:30px;">Banking your excess solar production</h2>
+          <p style="margin-top:16px; color:var(--ink-70); font-size:15.5px; line-height:1.75;">On a sunny afternoon, a solar array will often produce more electricity than a property is using at that moment. Net metering lets that surplus flow back onto the grid instead of going to waste — and credits the property owner for it, rather than losing the value entirely.</p>
+          <p style="margin-top:16px; color:var(--ink-70); font-size:15.5px; line-height:1.75;">A bidirectional meter tracks both directions: power pulled from the grid, and power sent back to it. When the array isn't producing enough — overnight, or on an overcast day — the property draws from the grid as usual, and the credits banked earlier offset that draw. The utility bill reflects only the net difference between what was consumed and what was contributed, which is where the arrangement gets its name.</p>
+        </div>
+        <div class="reveal">
+          <table class="spec-table">
+            <tr><th>Meter type</th><td>Bidirectional, tracks import &amp; export</td></tr>
+            <tr><th>Credit rate</th><td>Set by utility &amp; state policy — not universal</td></tr>
+            <tr><th>Credit expiration</th><td>Varies; often annual, sometimes monthly</td></tr>
+            <tr><th>Billing</th><td>Net consumption only, after credits applied</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="nm-why-it-matters">
+    <div class="wrap">
+      <div class="grid-2" style="background:transparent; gap:64px; align-items:center;">
+        <div class="reveal">
+          <div class="eyebrow">WHY IT MATTERS</div>
+          <h2 style="margin-top:16px; font-size:30px;">It changes what "right-sized" means</h2>
+          <p style="margin-top:16px; color:var(--ink-70); font-size:15.5px; line-height:1.75;">Where net metering is available at a strong credit rate, it often makes sense to design an array around annual production rather than instantaneous self-consumption — the grid effectively becomes your storage. Where it isn't available, or where the credit rate is discounted well below retail, the right design leans harder on self-consumption, load-shifting, and battery storage to capture value that would otherwise be lost.</p>
+          <p style="margin-top:16px; color:var(--ink-70); font-size:15.5px; line-height:1.75;">Either way, this isn't a detail to leave until after the system is installed. We check the net metering policy for your specific utility before we finalize a design, because it directly affects sizing, storage, and the payback timeline we can honestly promise you.</p>
+        </div>
+        <div class="reveal">
+          <table class="spec-table">
+            <tr><th>Strong net metering</th><td>Size for annual production, grid acts as storage</td></tr>
+            <tr><th>Limited / no net metering</th><td>Design favors self-consumption &amp; battery storage</td></tr>
+            <tr><th>Design impact</th><td>Affects array size, storage, and payback estimate</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="nm-policy-variation">
+    <div class="wrap">
+      <div class="eyebrow">WHAT VARIES BY LOCATION</div>
+      <h2 style="margin-top:16px; font-size:30px;">Net metering isn't the same everywhere</h2>
+      <p style="margin-top:16px; color:var(--ink-70); font-size:15.5px; line-height:1.75; max-width:760px;">Net metering is set at the state and utility level, not federally, so terms can differ significantly even between neighboring service areas. A handful of factors we check for every project:</p>
+      <div class="grid-2" style="margin-top:32px; gap:32px;">
+        <div class="reveal" style="background:transparent;">
+          <table class="spec-table">
+            <tr><th>Credit rate</th><td>Full retail, discounted, or a separate feed-in tariff</td></tr>
+            <tr><th>System size caps</th><td>Limits on eligible capacity or total program enrollment</td></tr>
+          </table>
+        </div>
+        <div class="reveal" style="background:transparent;">
+          <table class="spec-table">
+            <tr><th>Market structure</th><td>Regulated vs. competitive markets handle this differently</td></tr>
+            <tr><th>Interconnection</th><td>Cost &amp; timeline to connect vary by utility</td></tr>
+          </table>
+        </div>
+      </div>
+      <p style="margin-top:24px; color:var(--ink-70); font-size:15.5px; line-height:1.75; max-width:760px;">Some regions are shifting away from traditional net metering toward alternative compensation structures, like time-of-use rates or separate export tariffs. We track these changes so a design built today still makes sense once it's installed.</p>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="nm-for-contractors">
+    <div class="wrap">
+      <div class="grid-2" style="background:transparent; gap:64px; align-items:center;">
+        <div class="reveal">
+          <div class="eyebrow">FOR INSTALLERS &amp; CONTRACTORS</div>
+          <h2 style="margin-top:16px; font-size:30px;">A selling point worth getting right</h2>
+          <p style="margin-top:16px; color:var(--ink-70); font-size:15.5px; line-height:1.75;">If you're installing in a service area with favorable net metering, it's one of the strongest pieces of your pitch — but only if the numbers you're quoting hold up. We factor the correct local policy into every design and financial model we hand back to you, so what you tell a prospect matches what they'll actually see on their bill.</p>
+          <p style="margin-top:16px; color:var(--ink-70); font-size:15.5px; line-height:1.75;">And where net metering isn't available, solar still stands on its own — lower operating costs, energy independence, and a hedge against rising rates are real value even without a banking arrangement. We'll help you frame that case too.</p>
+        </div>
+        <div class="reveal">
+          <table class="spec-table">
+            <tr><th>Deliverable</th><td>Production &amp; savings model reflecting real local policy</td></tr>
+            <tr><th>Use case</th><td>Sales proposals, financing packages, permit submittals</td></tr>
+            <tr><th>Coverage</th><td>Utility policy checked for every project we design</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="cta-band reveal">
+        <h2>Not sure what your utility offers?</h2>
+        <p style="margin-top:8px;">Tell us the property address and utility — we'll confirm the policy before we design around it.</p>
+        <div class="cta-actions">
+          <a href="contact.html" class="btn btn-amber btn-cad">Talk to an Engineer</a>
+          <a href="tel:+18885550142" class="btn btn-outline">+1 (888) 555-0142</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- CALIFORNIA ENERGY MANDATES (Title 24 / CALGreen)              -->
+  <!-- ============================================================ -->
+
+  <section class="page-hero" id="california-mandates-full" style="scroll-margin-top:90px;">
+    <div class="wrap">
+      <div class="eyebrow">CALIFORNIA ENERGY MANDATES</div>
+      <h1>Title 24 &amp; CALGreen — what California's solar mandate means for your build.</h1>
+      <p>California requires solar, and increasingly battery and EV-charging infrastructure, on a growing list of new construction and major renovation projects. We build mandate compliance into the design from day one, so it never becomes a late-stage scramble.</p>
+      <div class="cta-actions" style="margin-top:28px;">
+        <a href="contact.html" class="btn btn-amber btn-cad">Check My Project's Requirements</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cem-overview">
+    <div class="wrap">
+      <div class="grid-2" style="background:transparent; gap:64px; align-items:center;">
+        <div class="reveal">
+          <div class="eyebrow">WHAT CHANGED</div>
+          <h2 style="margin-top:16px; font-size:30px;">A wider mandate, covering more than just panels</h2>
+          <p style="margin-top:16px; color:var(--ink-70); font-size:15.5px; line-height:1.75;">California's Title 24 energy code sets minimum solar PV requirements for most new construction, and recent updates extended those requirements to cover battery storage and EV-charging infrastructure as well, not just rooftop solar. The intent is straightforward: push new buildings toward generating and storing their own clean power on-site, so they lean less on the grid during peak demand.</p>
+          <p style="margin-top:16px; color:var(--ink-70); font-size:15.5px; line-height:1.75;">The scope varies by building type and climate zone — some occupancy types now carry a battery-ready requirement, meaning the electrical infrastructure has to be in place even if the battery itself is installed later. CALGreen, the companion building standards code, layers on separate requirements for the number of EV-charging spaces a project needs based on its size and use.</p>
+        </div>
+        <div class="reveal">
+          <table class="spec-table">
+            <tr><th>Covers</th><td>Solar PV, battery storage, EV charging infrastructure</td></tr>
+            <tr><th>Applies to</th><td>Most new construction &amp; select major renovations</td></tr>
+            <tr><th>Sizing basis</th><td>Building type &amp; California climate zone</td></tr>
+            <tr><th>Battery-ready</th><td>Required for select multifamily low-rise buildings</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="cem-why-early">
+    <div class="wrap">
+      <div class="grid-2" style="background:transparent; gap:64px; align-items:center;">
+        <div class="reveal">
+          <div class="eyebrow">WHY IT CAN'T WAIT</div>
+          <h2 style="margin-top:16px; font-size:30px;">Get the design team involved before the switchgear is ordered</h2>
+          <p style="margin-top:16px; color:var(--ink-70); font-size:15.5px; line-height:1.75;">Mandate compliance is far cheaper to solve on paper than on site. Roof or ground area for the required PV array, conduit runs and panel capacity for future EV chargers, and space for a battery-ready electrical room all need to be planned before construction starts — not patched in afterward with an expensive change order.</p>
+          <p style="margin-top:16px; color:var(--ink-70); font-size:15.5px; line-height:1.75;">We bring solar, storage, and EV-charging design into the project early specifically to avoid that band-aid scenario: confirming your switchgear can actually support the required system, reserving the right space on the plans, and sizing everything against your building's real climate zone and occupancy type rather than a generic assumption.</p>
+        </div>
+        <div class="reveal">
+          <table class="spec-table">
+            <tr><th>Electrical capacity</th><td>Verified against switchgear &amp; service size early</td></tr>
+            <tr><th>Space planning</th><td>PV, battery &amp; EV infrastructure reserved on the plans</td></tr>
+            <tr><th>Financing fit</th><td>Compliance options weighed against lease &amp; ownership paths</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cem-what-we-check">
+    <div class="wrap">
+      <div class="eyebrow">WHAT WE CHECK ON YOUR PROJECT</div>
+      <h2 style="margin-top:16px; font-size:30px;">A mandate compliance review, before you break ground</h2>
+      <p style="margin-top:16px; color:var(--ink-70); font-size:15.5px; line-height:1.75; max-width:760px;">Every jurisdiction and building type reads the code a little differently. Before we finalize a design, we confirm the specifics against your actual project:</p>
+      <div class="grid-2" style="margin-top:32px; gap:32px;">
+        <div class="reveal" style="background:transparent;">
+          <table class="spec-table">
+            <tr><th>PV sizing</th><td>Required array size for your building type &amp; climate zone</td></tr>
+            <tr><th>Battery requirements</th><td>Storage size, or battery-ready infrastructure only</td></tr>
+          </table>
+        </div>
+        <div class="reveal" style="background:transparent;">
+          <table class="spec-table">
+            <tr><th>EV charging</th><td>Required spaces under CALGreen for your parking count</td></tr>
+            <tr><th>Building type</th><td>Which mandate tier applies — new build vs. major retrofit</td></tr>
+          </table>
+        </div>
+      </div>
+      <p style="margin-top:24px; color:var(--ink-70); font-size:15.5px; line-height:1.75; max-width:760px;">Going beyond the minimum mandate is often the better financial move, too — additional on-site solar tends to increase property value and net operating income beyond what strict compliance alone delivers, especially when paired with a solar lease structure that avoids upfront capital cost.</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="cta-band reveal">
+        <h2>Building in California? Confirm your mandate obligations early.</h2>
+        <p style="margin-top:8px;">Send us your building type, unit count, and climate zone — we'll tell you exactly what Title 24 and CALGreen require.</p>
+        <div class="cta-actions">
+          <a href="contact.html" class="btn btn-amber btn-cad">Talk to an Engineer</a>
+          <a href="tel:+18885550142" class="btn btn-outline">+1 (888) 555-0142</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand">
+          <svg class="mark" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="1" width="28" height="28" rx="1" stroke="#F2A93B" stroke-width="1.2"/>
+            <path d="M15 6L15 24M6 15L24 15" stroke="#F2A93B" stroke-width="1"/>
+            <circle cx="15" cy="15" r="5" fill="#F2A93B"/>
+          </svg>
+          <span>Daniel Solar</span>
+        </a>
+        <p>Licensed solar engineering and permit design, delivered digitally to installers and property owners in more than 40 countries.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="services.html#design">PV System Design</a></li>
+          <li><a href="services.html#permitting">Permit Plan Sets</a></li>
+          <li><a href="services.html#commercial-full">Commercial &amp; Utility-Scale</a></li>
+          <li><a href="services.html#net-metering-full">Net Metering</a></li>
+          <li><a href="services.html#ev">EV Charging Design</a></li>
+          <li><a href="services.html#california-mandates-full">California Energy Mandates</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:projects@danielssolar.com">projects@danielssolar.com</a></li>
+          <li><a href="tel:+18885550142">+1 (888) 555-0142</a></li>
+          <li><span style="font-size:14px;">Remote-first engineering team<br>Licensed across 40+ regions</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Daniel Solar Engineering and Design. All rights reserved.</span>
+      <span>DWG NO. 2026-002 · REV D</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  // Mobile-friendly dropdown toggle: tap "Services" opens the submenu on small screens,
+  // while desktop keeps the CSS hover behavior.
+  (function () {
+    var navItem = document.getElementById('services-nav-item');
+    var navLink = document.getElementById('services-nav-link');
+    if (!navItem || !navLink) return;
+
+    navLink.addEventListener('click', function (e) {
+      var isMobile = window.matchMedia('(max-width: 880px)').matches;
+      if (isMobile) {
+        e.preventDefault();
+        navItem.classList.toggle('open');
+      }
+    });
+
+    document.addEventListener('click', function (e) {
+      var isMobile = window.matchMedia('(max-width: 880px)').matches;
+      if (isMobile && !navItem.contains(e.target)) {
+        navItem.classList.remove('open');
+      }
+    });
+  })();
+</script>
+</body>
+</html>
